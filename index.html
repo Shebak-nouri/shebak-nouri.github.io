@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شباك النور</title>
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="شباك النور"><meta property="og:description" content="فيه حاجة مستنياكي ورا الشباك">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Tajawal:wght@500;700&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#17404d;color:#fff;font:500 18px/1.7 Tajawal,Tahoma,sans-serif;text-align:center}
+form{width:min(100%,340px)}svg{width:120px}h1{font:400 44px/1.2 Rakkas,Tajawal,serif;margin:12px 0 4px}p{margin:0 0 20px}
+input,button{width:100%;font:700 18px/1.4 Tajawal,Tahoma,sans-serif;border:0;border-radius:99px;padding:14px 20px;text-align:center}
+input{direction:ltr;background:#fff;color:#4a1526}button{margin-top:12px;background:#d42a55;color:#fff;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #ffd15c;outline-offset:3px}#m{min-height:1.7em;margin:14px 0 0;color:#ffd9a0}</style></head><body>
+<form id="f"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 58V40a24 24 0 0 1 48 0v18" fill="none" stroke="#fff3ea" stroke-width="10"/><rect x="20" y="54" width="80" height="60" rx="12" fill="#1f6f5c"/><path d="M60 100C32 82 42 64 60 78C78 64 88 82 60 100Z" fill="#ffd15c"/></svg>
+<h1>شباك النور</h1><p>اكتبي كلمة السر عشان يتفتح</p>
+<input id="p" type="password" aria-label="كلمة السر" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="b">افتحي</button><p id="m" role="status"></p></form>
+<script>{
+const $=i=>document.getElementById(i),data=fetch('shebbak.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('m').textContent='ثواني...';let d;
+try{d=await data}catch{$('m').textContent='النت وقع، اعملي تحديث للصفحة وجربي تاني';$('b').disabled=false;return}
+try{const c=crypto.subtle,k=await c.importKey('raw',new TextEncoder().encode($('p').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
+const y=await c.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+const h=new TextDecoder().decode(await c.decrypt({name:'AES-GCM',iv:d.slice(16,28)},y,d.slice(28)));document.open();document.write(h);document.close()}
+catch{$('m').textContent='كلمة السر مش مظبوطة، جربي تاني';$('b').disabled=false}}
+}</script></body></html>
